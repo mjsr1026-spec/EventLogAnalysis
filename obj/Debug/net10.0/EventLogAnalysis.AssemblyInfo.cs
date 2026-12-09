@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EventLogAnalysis")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b8c6807e82651efa86bf6116658f1d879037752")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bc2634e6e0152c053f8ecb0d0989670b4afae726")]
 [assembly: System.Reflection.AssemblyProductAttribute("EventLogAnalysis")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EventLogAnalysis")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

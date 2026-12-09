@@ -7,5 +7,14 @@ public class LogAnalyzer
             .ToList();
     }
 
+    /*
+    public List<LogEvent> FilterBySource(List<LogEvent> events, string source)
+    {
+        return events
+            .Where(log => log.Source == source)
+            .ToList();
+    }
+    */
+
 
 }
