@@ -28,5 +28,12 @@ public class LogAnalyzer
             .ToList();
     }
 
+    public List<LogEvent> SearchByMessage(List<LogEvent> events, string searchText)
+    {
+        return events
+            .Where(log => log.Message.ToUpper().Contains(searchText.ToUpper()))
+            .ToList();
+    }
+
 
 }

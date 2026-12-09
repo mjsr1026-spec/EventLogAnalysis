@@ -85,3 +85,16 @@ List<LogEvent> sortedBySource = analyzer.SortBySource(events);
         Console.WriteLine();
     }
         Console.WriteLine($"Total Log Events: {sortedBySource.Count}");
+
+List<LogEvent> searchResults = analyzer.SearchByMessage(events, "payment");
+
+        Console.WriteLine();
+        Console.WriteLine("Search results by Message:");
+        Console.WriteLine("-------------");
+
+    foreach (LogEvent log in searchResults)
+    {
+        Console.WriteLine($"Message: {log.Message}");
+        Console.WriteLine();
+    }
+        Console.WriteLine($"Total search results: {searchResults.Count}");
