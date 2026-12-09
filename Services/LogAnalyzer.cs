@@ -14,5 +14,19 @@ public class LogAnalyzer
             .ToList();
     }
 
+    public List<LogEvent> SortByLevel(List<LogEvent> events)
+    {
+        return events
+            .OrderBy(log => log.Level)
+            .ToList();
+    }
+
+    public List<LogEvent> SortBySource(List<LogEvent> events)
+    {
+        return events
+            .OrderBy(log => log.Source)
+            .ToList();
+    }
+
 
 }

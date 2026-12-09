@@ -52,3 +52,36 @@ List<LogEvent> paymentsLogs = analyzer.FilterBySource(events, "Payments");
         Console.WriteLine();
     }
         Console.WriteLine($"Total Payments Logs: {paymentsLogs.Count}");
+
+
+List<LogEvent> sortedByLevel = analyzer.SortByLevel(events);
+
+        Console.WriteLine();
+        Console.WriteLine("Sorted Log Events by Level:");
+        Console.WriteLine("-------------");
+
+    foreach (LogEvent log in sortedByLevel)
+    {
+        
+        Console.WriteLine($"Level: {log.Level}");
+        Console.WriteLine($"Source: {log.Source}");
+        Console.WriteLine($"Message: {log.Message}");
+        Console.WriteLine();
+    }
+        Console.WriteLine($"Total Log Events: {sortedByLevel.Count}");
+
+List<LogEvent> sortedBySource = analyzer.SortBySource(events);
+
+        Console.WriteLine();
+        Console.WriteLine("Sorted Log Events by Source:");
+        Console.WriteLine("-------------");
+
+    foreach (LogEvent log in sortedBySource)
+    {
+        
+        Console.WriteLine($"Level: {log.Level}");
+        Console.WriteLine($"Source: {log.Source}");
+        Console.WriteLine($"Message: {log.Message}");
+        Console.WriteLine();
+    }
+        Console.WriteLine($"Total Log Events: {sortedBySource.Count}");
