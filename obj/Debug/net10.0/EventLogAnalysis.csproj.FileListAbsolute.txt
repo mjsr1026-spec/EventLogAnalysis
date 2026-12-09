@@ -12,3 +12,4 @@ C:\C#\MyProject\EventLogAnalysis\obj\Debug\net10.0\refint\EventLogAnalysis.dll
 C:\C#\MyProject\EventLogAnalysis\obj\Debug\net10.0\EventLogAnalysis.pdb
 C:\C#\MyProject\EventLogAnalysis\obj\Debug\net10.0\EventLogAnalysis.genruntimeconfig.cache
 C:\C#\MyProject\EventLogAnalysis\obj\Debug\net10.0\ref\EventLogAnalysis.dll
+C:\C#\MyProject\EventLogAnalysis\obj\Debug\net10.0\EventLogAnalysis.sourcelink.json

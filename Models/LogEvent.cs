@@ -1,3 +1,4 @@
+
 public class LogEvent
 {
     public string Level { get; set; }
