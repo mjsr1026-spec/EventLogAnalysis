@@ -8,19 +8,13 @@ List<LogEvent> events = fileManager.ReadLogFile("C:\\C#\\MyProject\\EventLogAnal
         Console.WriteLine("Log Events:");
         Console.WriteLine("-------------");
 
-    foreach (LogEvent log in events)
-    {
-        
-        Console.WriteLine($"Level: {log.Level}");
-        Console.WriteLine($"Source: {log.Source}");
-        Console.WriteLine($"Message: {log.Message}");
-        Console.WriteLine();
-    }
+    LogAnalyzer analyzer = new LogAnalyzer(events);
 
-    Console.WriteLine($"Total Log Events: {events.Count}");
+  
 
+    analyzer.GetAllLogs();
+    analyzer.GetStatistics();
 
-LogAnalyzer analyzer = new LogAnalyzer();
 
 List<LogEvent> warningLogs = analyzer.FilterByLevel(events, "WARNING");
 
