@@ -51,5 +51,11 @@ public class LogFileManager
         return events;
 
     }
+    public void WriteReport(string filePath, string report)
+    {
+        File.WriteAllText(filePath, report);
+
+        Console.WriteLine("Report generated successfully.");
+    }
 
 }

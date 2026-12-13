@@ -4,91 +4,74 @@ LogFileManager fileManager = new LogFileManager();
 
 List<LogEvent> events = fileManager.ReadLogFile("C:\\C#\\MyProject\\EventLogAnalysis\\Data\\events.txt");
 
-        Console.WriteLine();
-        Console.WriteLine("Log Events:");
-        Console.WriteLine("-------------");
+     LogAnalyzer analyzer = new LogAnalyzer(events);
+ 
+        Console.WriteLine("EVENT LOG ANALYSIS");
+        Console.WriteLine("==================");
 
-    LogAnalyzer analyzer = new LogAnalyzer(events);
+        bool running = true;
 
-  
+        while (running)
+        {
+            Console.WriteLine();
+            Console.WriteLine("1. View all log entries");
+            Console.WriteLine("2. Filter by level");
+            Console.WriteLine("3. Filter by source");
+            Console.WriteLine("4. Search message");
+            Console.WriteLine("5. Sort by source");
+            Console.WriteLine("6. View statistics");
+            Console.WriteLine("7. Generate report");
+            Console.WriteLine("8. Exit");
 
-    analyzer.GetAllLogs();
-    analyzer.GetStatistics();
+            Console.Write("Choose an option: ");
 
+            string choice = Console.ReadLine() ?? "";
 
-List<LogEvent> warningLogs = analyzer.FilterByLevel(events, "WARNING");
+            switch (choice)
+            {
+                case "1":
+                    analyzer.GetAllLogs();
+                    break;
 
-        Console.WriteLine();
-        Console.WriteLine("Warning Log Event:");
-        Console.WriteLine("-------------");
+                case "2":
+                    Console.Write("Enter level (INFO/WARNING/ERROR): ");
+                    string level = Console.ReadLine() ?? "";
+                    analyzer.FilterByLevel(events, level);
+                    break;
 
-    foreach (LogEvent log in warningLogs)
-    {
-        
-        Console.WriteLine($"Source: {log.Source}");
-        Console.WriteLine($"Message: {log.Message}");
-        Console.WriteLine();
-    }
-        Console.WriteLine($"Total Warnings: {warningLogs.Count}");
+                case "3":
+                    Console.Write("Enter source (Inventory/Checkout/Payments): ");
+                    string source = Console.ReadLine() ?? "";
+                    analyzer.FilterBySource(events, source);
+                    break;
 
+                case "4":
+                    Console.Write("Enter search keyword: ");
+                    string keyword = Console.ReadLine() ?? "";
+                    analyzer.SearchByMessage(events, keyword);
+                    break;
 
-List<LogEvent> paymentsLogs = analyzer.FilterBySource(events, "Payments");
+                case "5":
+                    analyzer.SortBySource(events);
+                    break;
 
-        Console.WriteLine();
-        Console.WriteLine("Payments Log Event:");
-        Console.WriteLine("-------------");
+                case "6":
+                    Console.WriteLine(analyzer.GetStatistics());
+                    break;
 
-    foreach (LogEvent log in paymentsLogs)
-    {
-        
-        Console.WriteLine($"Level: {log.Level}");
-        Console.WriteLine($"Message: {log.Message}");
-        Console.WriteLine();
-    }
-        Console.WriteLine($"Total Payments Logs: {paymentsLogs.Count}");
+                case "7":
+                    string report = analyzer.GetStatistics();
 
+                    fileManager.WriteReport("report.txt", report);
+                    break;
 
-List<LogEvent> sortedByLevel = analyzer.SortByLevel(events);
+                case "8":
+                    running = false;
+                    Console.WriteLine("Goodbye!");
+                    break;
 
-        Console.WriteLine();
-        Console.WriteLine("Sorted Log Events by Level:");
-        Console.WriteLine("-------------");
-
-    foreach (LogEvent log in sortedByLevel)
-    {
-        
-        Console.WriteLine($"Level: {log.Level}");
-        Console.WriteLine($"Source: {log.Source}");
-        Console.WriteLine($"Message: {log.Message}");
-        Console.WriteLine();
-    }
-        Console.WriteLine($"Total Log Events: {sortedByLevel.Count}");
-
-List<LogEvent> sortedBySource = analyzer.SortBySource(events);
-
-        Console.WriteLine();
-        Console.WriteLine("Sorted Log Events by Source:");
-        Console.WriteLine("-------------");
-
-    foreach (LogEvent log in sortedBySource)
-    {
-        
-        Console.WriteLine($"Level: {log.Level}");
-        Console.WriteLine($"Source: {log.Source}");
-        Console.WriteLine($"Message: {log.Message}");
-        Console.WriteLine();
-    }
-        Console.WriteLine($"Total Log Events: {sortedBySource.Count}");
-
-List<LogEvent> searchResults = analyzer.SearchByMessage(events, "payment");
-
-        Console.WriteLine();
-        Console.WriteLine("Search results by Message:");
-        Console.WriteLine("-------------");
-
-    foreach (LogEvent log in searchResults)
-    {
-        Console.WriteLine($"Message: {log.Message}");
-        Console.WriteLine();
-    }
-        Console.WriteLine($"Total search results: {searchResults.Count}");
+                default:
+                    Console.WriteLine("Invalid option. Please try again.");
+                    break;
+            }
+        }

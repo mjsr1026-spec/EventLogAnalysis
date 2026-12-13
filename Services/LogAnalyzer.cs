@@ -7,39 +7,45 @@ public class LogAnalyzer
         this.logs = logs;
     }
     
-    public List<LogEvent> FilterByLevel(List<LogEvent> events, string Level)
+    public void FilterByLevel(List<LogEvent> events, string Level)
     {
-        return events
+        List<LogEvent> filteredEvents = events
             .Where (log => log.Level == Level.ToUpper())
             .ToList();
+        DisplayResults(filteredEvents);
     }
 
-    public List<LogEvent> FilterBySource(List<LogEvent> events, string source)
+    public void FilterBySource(List<LogEvent> events, string source)
     {
-        return events
+         List<LogEvent> filteredEvents = events
             .Where(log => log.Source == source)
             .ToList();
+        DisplayResults(filteredEvents);
     }
 
-    public List<LogEvent> SortByLevel(List<LogEvent> events)
+    public void SortByLevel(List<LogEvent> events)
     {
-        return events
+        List<LogEvent> filteredEvents = events
             .OrderBy(log => log.Level)
             .ToList();
+        DisplayResults(filteredEvents);
     }
 
-    public List<LogEvent> SortBySource(List<LogEvent> events)
+    public void SortBySource(List<LogEvent> events)
     {
-        return events
+         List<LogEvent> filteredEvents = events
             .OrderBy(log => log.Source)
             .ToList();
+        DisplayResults(filteredEvents);
     }
 
-    public List<LogEvent> SearchByMessage(List<LogEvent> events, string searchText)
+    public void SearchByMessage(List<LogEvent> events, string searchText)
     {
-        return events
+        List<LogEvent> filteredEvents = events
             .Where(log => log.Message.ToUpper().Contains(searchText.ToUpper()))
             .ToList();
+
+        DisplayResults(filteredEvents);
     }
 
     public void GetAllLogs()
@@ -78,6 +84,25 @@ public class LogAnalyzer
             $"Contains errors: {containsErrors}\n";
 
         return statistics;
+    }
+
+       private void DisplayResults(List<LogEvent> result)
+    {
+        if (result.Count == 0)
+        {
+            Console.WriteLine("No matching entries found.");
+            return;
+        }
+
+        foreach (LogEvent log in result)
+        {
+            Console.WriteLine($"Level: {log.Level}");
+            Console.WriteLine($"Source: {log.Source}");
+            Console.WriteLine($"Message: {log.Message}");
+            Console.WriteLine();
+        }
+
+        Console.WriteLine($"Total matching entries: {result.Count}");
     }
 
 
